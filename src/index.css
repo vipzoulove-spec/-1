@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: #f5f7f9;
+  color: #18181b;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+.selectable {
+  user-select: text;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* AI 识别舱霓虹流光边框 & 波形呼吸 */
+@keyframes auroraShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes waveFloat {
+  0%,
+  100% {
+    transform: scaleY(1) translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleY(1.22) translateY(-1px);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ai-pod-wrap {
+  position: relative;
+  border-radius: 22px;
+  padding: 2px;
+  background: linear-gradient(125deg, #8b5cf6, #38bdf8, #10c469, #a855f7, #38bdf8);
+  background-size: 260% 260%;
+  animation: auroraShift 7s ease infinite;
+  box-shadow:
+    0 12px 30px -10px rgba(139, 92, 246, 0.45),
+    0 6px 18px -6px rgba(16, 196, 105, 0.35);
+}
+
+.ai-pod-wrap.busy {
+  animation-duration: 2.2s;
+  box-shadow:
+    0 14px 36px -8px rgba(139, 92, 246, 0.6),
+    0 8px 24px -6px rgba(56, 189, 248, 0.5);
+}
+
+.ai-pod-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(120% 90% at 50% 0%, #1b1f30 0%, #0b0d14 68%, #07090f 100%);
+}
+
+.ai-wave {
+  animation: waveFloat 3.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.ai-pod-wrap.busy .ai-wave {
+  animation-duration: 0.9s;
+}
+
+.ai-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+/* 顶部翡翠绿弧形头部 */
+.dok-header {
+  background: linear-gradient(160deg, #12cf6c 0%, #07c160 55%, #05b357 100%);
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-[20px] bg-white shadow-[0_4px_20px_-6px_rgba(15,23,42,0.06)] ring-1 ring-black/[0.03];
+  }
+  .card-hero {
+    @apply rounded-[24px] bg-white shadow-[0_14px_34px_-12px_rgba(15,23,42,0.14)] ring-1 ring-black/[0.04];
+  }
+  .input {
+    @apply w-full rounded-xl border border-gray-200/90 bg-white px-3 py-2 text-[13px] outline-none transition placeholder:text-gray-400 focus:border-wx focus:ring-2 focus:ring-wx/15 disabled:bg-gray-50;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-gray-500;
+  }
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-[#0EC966] to-[#07B85B] text-white shadow-[0_6px_16px_-6px_rgba(7,193,96,0.65)] hover:brightness-105;
+  }
+  .btn-dark {
+    @apply btn bg-[#16181D] text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.4)] hover:bg-[#23262E];
+  }
+  .btn-ghost {
+    @apply btn border border-gray-200/90 bg-white text-gray-700 hover:bg-gray-50;
+  }
+  .btn-soft {
+    @apply btn bg-[#E8F9F0] text-[#059A4C] hover:bg-[#D7F4E5];
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-white text-red-500 hover:bg-red-50;
+  }
+  .btn-sm {
+    @apply h-7 px-3 text-xs;
+  }
+  .icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-800;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium;
+  }
+  .pill-track {
+    @apply inline-flex items-center rounded-full bg-[#ECEFF3] p-1;
+  }
+  .pill-item {
+    @apply inline-flex items-center justify-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-gray-500 transition;
+  }
+  .pill-item-active {
+    @apply bg-white text-gray-900 shadow-[0_2px_8px_rgba(15,23,42,0.08)];
+  }
+}

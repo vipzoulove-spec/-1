@@ -1,0 +1,33 @@
+appId: com.printshop.sidebar
+productName: 快印算价助手
+copyright: Copyright © 2026 Print Shop
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+
+asar: true
+asarUnpack:
+  - "node_modules/better-sqlite3/**"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: "KuaiYin-Sidebar-${version}-Win64-Setup.${ext}"
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 快印算价助手
+  deleteAppDataOnUninstall: false
