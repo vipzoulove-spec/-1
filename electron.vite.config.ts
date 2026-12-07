@@ -6,7 +6,7 @@ const shared = resolve(__dirname, 'shared')
 
 export default defineConfig({
   main: {
-    plugins: [externalizeDepsPlugin()],
+    plugins: [externalizeDepsPlugin({ exclude: ['exceljs', 'zod'] })],
     resolve: { alias: { '@shared': shared } },
     build: { rollupOptions: { input: { index: resolve(__dirname, 'electron/main.ts') } } }
   },

@@ -1,7 +1,7 @@
 {
   "name": "print-sidebar",
   "productName": "快印算价助手",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "图文快印店微信侧边栏 AI 算价与记账助手",
   "author": "Print Shop",
   "main": "out/main/index.js",
