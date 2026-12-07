@@ -31,3 +31,12 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: 快印算价助手
   deleteAppDataOnUninstall: false
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  icon: build/icon.png
+  category: public.app-category.productivity
+  artifactName: "KuaiYin-Sidebar-${version}-Mac-${arch}.${ext}"
